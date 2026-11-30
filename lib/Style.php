@@ -117,6 +117,8 @@ class Ansel_Style
      * HACK - not sure how to upgrade the serialized Ansel_Style objects in the
      * stored galleries... the data is protected, so unserializing it wouldn't
      * give access to the needed information to move it.
+     *
+     * @todo FRAMEWORK_7_0: Replace __wakeup() with __serialize()/__unserialize() (keep reading legacy payloads).
      */
     public function __wakeup()
     {
