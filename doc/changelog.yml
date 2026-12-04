@@ -1,4 +1,22 @@
 ---
+4.0.0-beta3:
+  api: 4.0.0-beta3
+  state:
+    release: beta
+    api: beta
+  date: 2026-12-04
+  license:
+    identifier: GPL-2.0-only
+    uri: https://spdx.org/licenses/GPL-2.0-only.html
+  notes: |-
+    Refactor: Use AnselConfig issue #10
+    refactor(config): Add an app specific ConfigState class and factory
+    Delete locale/sk/LC_MESSAGES/ansel.po.tmp
+    style: php-cs-fixer rules
+    refactor: use PSR-4 version of compress
+    chore: Update workflow dependency
+    refactor: use IntlDateFormatter instead of strftime
+    refactor(injector): Widen type hints from Horde_Injector to Horde_Injector|Injector
 4.0.0-beta2:
   api: 4.0.0-beta2
   state:
@@ -221,19 +239,17 @@
     [mjr] Fix cancel button behavior on reporting page (Bug #12667).
     [mjr] Prevent protected images from leaking into gallery thumbnails (Bug #12668).
     [mjr] Fix adding custom watermark (Bug #12634).
-3.0.0-beta1:
+3.0.0:
   api: 3.0.0
   state:
-    release: beta
-    api: beta
-  date: 2013-06-18
+    release: stable
+    api: stable
+  date: 2013-08-22
   license:
     identifier: GPL-2.0
     uri: http://www.horde.org/licenses/gpl
   notes: |
-    Original version string was 3.0.0beta1
-    First beta release for Horde 5.
-    [mjr] Various fixes for SQLite to work with Ansel.
+    [mjr] Fixed fatal error when using face widgets.
 3.0.0-RC1:
   api: 3.0.0
   state:
@@ -247,17 +263,19 @@
     Original version string was 3.0.0RC1
     [mjr] Fix performing image actions in Lightbox galleries.
     [mjr] Fix display of missing widgets.
-3.0.0:
+3.0.0-beta1:
   api: 3.0.0
   state:
-    release: stable
-    api: stable
-  date: 2013-08-22
+    release: beta
+    api: beta
+  date: 2013-06-18
   license:
     identifier: GPL-2.0
     uri: http://www.horde.org/licenses/gpl
   notes: |
-    [mjr] Fixed fatal error when using face widgets.
+    Original version string was 3.0.0beta1
+    First beta release for Horde 5.
+    [mjr] Various fixes for SQLite to work with Ansel.
 2.0.2:
   api: 2.0.0
   state:
@@ -289,32 +307,19 @@
     [mjr] Fix issue with carousel display on legacy uploader.
     [mjr] Fix issue where gallery still retained image count after it was empties of all images when using gallery cache.
     [mjr] Fix issue with map not showing when user does not have Horde_Perms::EDIT on the gallery (Bug #10762).
-2.0.0-alpha1:
+2.0.0:
   api: 2.0.0
   state:
-    release: alpha
-    api: alpha
-  date: 2011-10-11
+    release: stable
+    api: stable
+  date: 2011-11-02
   license:
     identifier: GPL-2.0
     uri: http://www.horde.org/licenses/gpl
   notes: |
-    Original version string was 2.0.0alpha1
-    First alpha release for Horde 4.
-    [mjr] Support for sending twitter notifications after uploading images.
-    [mjr] Refactor Geotagging features to use HordeMap.
-    [jan] Add Latvian translation (Jānis Eisaks <jancs@dv.lv>).
-    [jan] Provide default configuration files instead of .dist versions.
-    [mjr] Mobile view added.
-    [mjr] Square image and smart square image generators added.
-    [mjr] Gallery style properties are now directly editable per-gallery by the gallery owner (Request #6003).
-    [mjr] New ajax image uploader added.
-    [mjr] Categories are removed and migrated to tags.
-    [mjr] Move tag handling to Content_Tagger.
-    [mjr] Unsharpmask filtering options added.
-    [mjr] Support for multipage images (Request #6022).
-    [mjr] Remove support for no longer available openCV extension.
-    [mjr] Exif code removed and placed in Horde_Image_Exif.
+    [mjr] Add pref to allow explicitly turning off the new ajax uploader.
+    [mjr] Fix invalid image type errors when uploading in older versions of mozilla.
+    [mjr] Fix issue with deleting galleries in date mode with key images (Bug #10671).
 2.0.0-RC2:
   api: 2.0.0RC2
   state:
@@ -353,19 +358,32 @@
     [mjr] Fix thumbnail generation on bulk caption setting page (Bug #10642).
     [mjr] Fix GROUP BY fields when searching for similar faces (Bug #10635).
     [jan] Fix link to report faces (Bug #10636).
-2.0.0:
+2.0.0-alpha1:
   api: 2.0.0
   state:
-    release: stable
-    api: stable
-  date: 2011-11-02
+    release: alpha
+    api: alpha
+  date: 2011-10-11
   license:
     identifier: GPL-2.0
     uri: http://www.horde.org/licenses/gpl
   notes: |
-    [mjr] Add pref to allow explicitly turning off the new ajax uploader.
-    [mjr] Fix invalid image type errors when uploading in older versions of mozilla.
-    [mjr] Fix issue with deleting galleries in date mode with key images (Bug #10671).
+    Original version string was 2.0.0alpha1
+    First alpha release for Horde 4.
+    [mjr] Support for sending twitter notifications after uploading images.
+    [mjr] Refactor Geotagging features to use HordeMap.
+    [jan] Add Latvian translation (Jānis Eisaks <jancs@dv.lv>).
+    [jan] Provide default configuration files instead of .dist versions.
+    [mjr] Mobile view added.
+    [mjr] Square image and smart square image generators added.
+    [mjr] Gallery style properties are now directly editable per-gallery by the gallery owner (Request #6003).
+    [mjr] New ajax image uploader added.
+    [mjr] Categories are removed and migrated to tags.
+    [mjr] Move tag handling to Content_Tagger.
+    [mjr] Unsharpmask filtering options added.
+    [mjr] Support for multipage images (Request #6022).
+    [mjr] Remove support for no longer available openCV extension.
+    [mjr] Exif code removed and placed in Horde_Image_Exif.
 1.1.2:
   notes: |
     [mjr] Fix issue where subgalleries would become invisible in certain conditions.
@@ -399,6 +417,16 @@
     [jan] Fix ansel_shares table definition for PostgreSQL.
     [mjr] Fix issue that caused screen image creation to fail when using gd Horde_Image driver.
     [mjr] Fix issue with screen images being generated as PNGs if not using VFS Direct serving.
+1.0.0:
+  notes: |
+    [mjr] Force screen images to be jpegs to reduce image size.
+    [mjr] Add a new api method for obtaining the available gallery styles.
+    [mjr] Add a widget to the gallery view for showing faces that the gallery owner has tagged.
+    [mjr] Allow embedding screen size images in external sites as well.
+    [mjr] Add configuration parameter to require a minimum number of images to be present in a gallery before it's displayed in a gallery list. (Duck <duck@obala.net>, Request# 7949)
+    [mjr] Add a Link widget to the Image View.
+    [mjr] Correct some undefined variable warnings. (Duck <duck@obala.net>)
+    [mjr] Fix default parameters for the ansel tag cloud.
 1.0.0-RC1:
   notes: |
     Original version string was 1.0.0RC1
@@ -461,13 +489,3 @@
     [cjh] Show tooltips containing filename and image descriptions.
     [jan] Add German translation.
     [cjh] Initial Ansel code.
-1.0.0:
-  notes: |
-    [mjr] Force screen images to be jpegs to reduce image size.
-    [mjr] Add a new api method for obtaining the available gallery styles.
-    [mjr] Add a widget to the gallery view for showing faces that the gallery owner has tagged.
-    [mjr] Allow embedding screen size images in external sites as well.
-    [mjr] Add configuration parameter to require a minimum number of images to be present in a gallery before it's displayed in a gallery list. (Duck <duck@obala.net>, Request# 7949)
-    [mjr] Add a Link widget to the Image View.
-    [mjr] Correct some undefined variable warnings. (Duck <duck@obala.net>)
-    [mjr] Fix default parameters for the ansel tag cloud.
