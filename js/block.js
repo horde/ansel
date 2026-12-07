@@ -10,6 +10,12 @@ document.addEventListener('DOMContentLoaded', function() {
             });
     };
 
+    Ansel.hidePreview = function() {
+        var preview = document.getElementById('ansel_preview');
+        preview.hidden = true;
+        preview.innerHTML = '';
+    };
+
     var preview = document.createElement('div');
     preview.id = 'ansel_preview';
     document.body.appendChild(preview);

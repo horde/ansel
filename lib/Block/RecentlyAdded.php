@@ -178,7 +178,7 @@ class Ansel_Block_Recentlyadded extends Horde_Core_Block
                 . '</td><td class="nowrap">'
                 . $url->link(
                     [
-                        'onmouseout' => '$("ansel_preview").hide();$("ansel_preview").update("");',
+                        'onmouseout' => 'Ansel.hidePreview();',
                         'onmouseover' => 'Ansel.previewImage(event, ' . $image->id . ');']
                 )
                 . htmlspecialchars(strlen($caption) ? $caption : $image->filename)
