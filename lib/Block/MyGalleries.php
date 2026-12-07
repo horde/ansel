@@ -92,7 +92,7 @@ class Ansel_Block_MyGalleries extends Horde_Core_Block
             );
 
             $html .= '<tr><td>'
-                . $url->link(['onmouseout' => '$("ansel_preview").hide();$("ansel_preview").update("");',
+                . $url->link(['onmouseout' => 'Ansel.hidePreview();',
                     'onmouseover' => 'Ansel.previewImage(event, ' . $gallery->getKeyImage(Ansel::getStyleDefinition('ansel_default')) . ');'])
                 . htmlspecialchars($gallery->get('name')) . '</a></td><td>'
                 . Horde\Date\Format::formatDate($gallery->get('last_modified'), $GLOBALS['prefs']->getValue('date_format'))
